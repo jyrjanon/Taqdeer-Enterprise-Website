@@ -4,7 +4,9 @@
   const search = document.getElementById("productSearch");
   const empty = document.getElementById("emptyState");
   let category = "All";
+  let allProducts = [];
 
+  const safeImage = window.TaqdeerData.safeImage;
   const esc = value => String(value ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
   function renderFilters() {
@@ -17,7 +19,7 @@
     return `
       <article class="product-card${p.featured ? " is-featured" : ""}">
         <div class="product-card-image">
-          <img src="${esc(p.image || "")}" alt="${esc(p.name)}" loading="lazy" decoding="async">
+          <img src="${esc(safeImage(p.image))}" alt="${esc(p.name)}" loading="lazy" decoding="async">
           <span class="product-category">${esc(p.category)}</span>
           ${p.featured ? '<span class="product-featured"><span aria-hidden="true">✦</span> Featured</span>' : ""}
         </div>
@@ -32,7 +34,7 @@
 
   function renderProducts() {
     const query = search.value.trim().toLowerCase();
-    const products = window.TaqdeerData.getProducts().filter(p =>
+    const products = allProducts.filter(p =>
       p.active &&
       (category === "All" || p.category === category) &&
       `${p.name} ${p.category} ${p.description}`.toLowerCase().includes(query)
@@ -42,7 +44,7 @@
   }
 
   function renderFeatured() {
-    const active = window.TaqdeerData.getProducts().filter(p => p.active);
+    const active = allProducts.filter(p => p.active);
     const featured = active.filter(p => p.featured);
     const selection = (featured.length ? featured : active).slice(0, 4);
     const featuredGrid = document.getElementById("featuredGrid");
@@ -70,14 +72,37 @@
     });
   });
 
-  const business = window.TaqdeerData.getBusiness();
   const contact = document.getElementById("contactDetails");
-  const rows = [];
-  if (business.phone) rows.push(`<p>Phone: <a href="tel:${esc(business.phone)}">${esc(business.phone)}</a></p>`);
-  if (business.whatsapp) rows.push(`<p>WhatsApp: <a href="https://wa.me/${esc(business.whatsapp.replace(/\D/g, ""))}" target="_blank" rel="noopener">${esc(business.whatsapp)}</a></p>`);
-  if (business.email) rows.push(`<p>Email: <a href="mailto:${esc(business.email)}">${esc(business.email)}</a></p>`);
-  rows.push(`<p class="office-address">${esc((!business.address || business.address === "Gandhidham, Gujarat, India") ? "NO 71, 72, Taqdeer Enterprise, Khanna Market, SRC Godown, near Takdir Chicken Shop, Ward 12B, Gandhidham, Gujarat 370201, India" : business.address)}</p>`);
-  contact.innerHTML = rows.join("");
+  function renderContact(business) {
+    const waNumber = String(business.whatsapp || "").replace(/\D/g, "");
+    const waLink = waNumber ? `https://wa.me/${waNumber}?text=${encodeURIComponent(business.whatsappMessage || "")}` : "";
+    const rows = [];
+    if (business.phone) rows.push(`<p>Phone: <a href="tel:${esc(String(business.phone).replace(/[^\d+]/g, ""))}">${esc(business.phone)}</a></p>`);
+    if (waLink) rows.push(`<p>WhatsApp: <a href="${esc(waLink)}" target="_blank" rel="noopener">${esc(business.whatsapp)}</a></p>`);
+    if (business.email) rows.push(`<p>Email: <a href="mailto:${esc(business.email)}">${esc(business.email)}</a></p>`);
+    if (business.address) rows.push(`<p class="office-address">${esc(business.address)}</p>`);
+    contact.innerHTML = rows.join("");
+
+    // Keep the search-engine business data (JSON-LD in index.html) in sync with the contact details
+    const ld = document.getElementById("ldJson");
+    if (ld) {
+      try {
+        const data = JSON.parse(ld.textContent);
+        if (business.phone) data.telephone = String(business.phone);
+        if (business.email) data.email = String(business.email);
+        ld.textContent = JSON.stringify(data);
+      } catch (err) { /* ignore */ }
+    }
+
+    // Floating WhatsApp button (only when a WhatsApp number is set)
+    const waButton = document.getElementById("waFloat");
+    if (waButton) {
+      if (waLink) { waButton.href = waLink; waButton.hidden = false; }
+      else waButton.hidden = true;
+    }
+  }
+  renderContact(window.TAQDEER_CONFIG || {});
+  window.TaqdeerData.loadBusiness().then(renderContact);
 
   document.getElementById("year").textContent = new Date().getFullYear();
   const toggle = document.getElementById("menuToggle");
@@ -98,6 +123,10 @@
   });
 
   renderFilters();
-  renderProducts();
-  renderFeatured();
+  grid.innerHTML = '<p class="empty-state">Loading products…</p>';
+  window.TaqdeerData.load().then(list => {
+    allProducts = list;
+    renderProducts();
+    renderFeatured();
+  });
 })();

@@ -3,15 +3,41 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com; frame-src https://www.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <meta name="theme-color" content="#ffffff">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/favicon.png">
-  <meta name="description" content="Discover Taqdeer Enterprise in Gandhidham, Gujarat. Explore our selection of chicken, mutton, fish, seafood and eggs.">
-  <title>Taqdeer Enterprise | Meat, Fish, Seafood & Eggs in Gandhidham</title>
+  <link rel="canonical" href="https://www.taqdeershipsupply.com/">
+  <title>Taqdeer Enterprise | Meat, Fish, Seafood &amp; Eggs in Gandhidham</title>
+  <meta name="description" content="Taqdeer Enterprise in Khanna Market, Gandhidham, Gujarat. Chicken, mutton, fish, seafood and eggs for homes, restaurants, ships and bulk buyers.">
+
+  <!-- Link previews (WhatsApp, Instagram, Facebook, X) -->
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Taqdeer Enterprise">
+  <meta property="og:title" content="Taqdeer Enterprise | Meat, Fish, Seafood &amp; Eggs">
+  <meta property="og:description" content="Chicken, mutton, fish, seafood and eggs. Khanna Market, Gandhidham, Gujarat.">
+  <meta property="og:url" content="https://www.taqdeershipsupply.com/">
+  <meta property="og:image" content="https://www.taqdeershipsupply.com/assets/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Taqdeer Enterprise logo">
+  <meta property="og:locale" content="en_IN">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Taqdeer Enterprise | Meat, Fish, Seafood &amp; Eggs">
+  <meta name="twitter:description" content="Chicken, mutton, fish, seafood and eggs. Khanna Market, Gandhidham, Gujarat.">
+  <meta name="twitter:image" content="https://www.taqdeershipsupply.com/assets/og-image.jpg">
+
+  <!-- Business info for Google (phone and email are added automatically from the admin panel) -->
+  <script type="application/ld+json" id="ldJson">
+  {"@context":"https://schema.org","@type":"LocalBusiness","name":"Taqdeer Enterprise","url":"https://www.taqdeershipsupply.com/","image":"https://www.taqdeershipsupply.com/assets/og-image.jpg","logo":"https://www.taqdeershipsupply.com/assets/favicon.png","description":"Chicken, mutton, fish, seafood and eggs for homes, restaurants, ships and bulk buyers.","address":{"@type":"PostalAddress","streetAddress":"NO 71, 72, Khanna Market, SRC Godown, Ward 12B","addressLocality":"Gandhidham","addressRegion":"Gujarat","postalCode":"370201","addressCountry":"IN"},"hasMap":"https://maps.app.goo.gl/bNsuyj26LhmmBuaS8"}
+  </script>
+
+  <script src="js/img-fallback.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -32,7 +58,7 @@
       <a href="#contact">Contact</a>
     </nav>
 
-    <a class="header-location" href="https://maps.app.goo.gl/bNsuyj26LhmmBuaS8?g_st=aw" target="_blank" rel="noopener" aria-label="Open Taqdeer Enterprise office location in Google Maps">
+    <a class="header-location" href="https://maps.app.goo.gl/bNsuyj26LhmmBuaS8?g_st=aw" target="_blank" rel="noopener noreferrer" aria-label="Open Taqdeer Enterprise office location in Google Maps">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
       <span>Gandhidham, Gujarat</span>
       <svg class="location-external" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 13v6a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h6"/></svg>
@@ -52,8 +78,8 @@
         <div class="hero-note"><span class="hero-note-mark">T</span><span>Meat · Fish · Seafood · Eggs</span></div>
       </div>
       <div class="hero-visual">
-        <img class="hero-main-image" src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1400&q=88" alt="Selection of fresh meat cuts" fetchpriority="high">
-        <div class="hero-image-inset"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=85" alt="Fish fillets" loading="lazy"></div>
+        <img class="hero-main-image" src="assets/img/hero-main.jpg" data-fallback="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=1400&q=88" alt="Selection of fresh meat cuts" fetchpriority="high">
+        <div class="hero-image-inset"><img src="assets/img/hero-inset.jpg" data-fallback="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=600&q=85" alt="Fish fillets" loading="lazy"></div>
         <div class="hero-image-label"><span class="label-dot"></span><span>EXPLORE OUR RANGE</span></div>
         <div class="hero-seal"><img src="assets/taqdeer-mark.png" alt="Taqdeer Enterprise emblem"></div>
       </div>
@@ -65,10 +91,10 @@
         <a class="text-link" href="#products">View all products <span aria-hidden="true">→</span></a>
       </div>
       <div class="home-category-grid">
-        <a class="home-category-card" href="#products" data-home-category="Chicken"><img src="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=700&q=85" alt="Chicken" loading="lazy"><span class="category-card-copy"><strong>Chicken</strong><small>Explore cuts <b>↗</b></small></span></a>
-        <a class="home-category-card" href="#products" data-home-category="Mutton"><img src="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=700&q=85" alt="Mutton" loading="lazy"><span class="category-card-copy"><strong>Mutton</strong><small>Explore cuts <b>↗</b></small></span></a>
-        <a class="home-category-card" href="#products" data-home-category="Fish & Seafood"><img src="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=85" alt="Fish and seafood" loading="lazy"><span class="category-card-copy"><strong>Fish &amp; Seafood</strong><small>Explore selection <b>↗</b></small></span></a>
-        <a class="home-category-card" href="#products" data-home-category="Eggs"><img src="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=700&q=85" alt="Eggs" loading="lazy"><span class="category-card-copy"><strong>Eggs</strong><small>Explore selection <b>↗</b></small></span></a>
+        <a class="home-category-card" href="#products" data-home-category="Chicken"><img src="assets/img/cat-chicken.jpg" data-fallback="https://images.unsplash.com/photo-1604503468506-a8da13d82791?auto=format&fit=crop&w=700&q=85" alt="Chicken" loading="lazy"><span class="category-card-copy"><strong>Chicken</strong><small>Explore cuts <b>↗</b></small></span></a>
+        <a class="home-category-card" href="#products" data-home-category="Mutton"><img src="assets/img/cat-mutton.jpg" data-fallback="https://images.unsplash.com/photo-1607623814075-e51df1bdc82f?auto=format&fit=crop&w=700&q=85" alt="Mutton" loading="lazy"><span class="category-card-copy"><strong>Mutton</strong><small>Explore cuts <b>↗</b></small></span></a>
+        <a class="home-category-card" href="#products" data-home-category="Fish & Seafood"><img src="assets/img/cat-fish.jpg" data-fallback="https://images.unsplash.com/photo-1519708227418-c8fd9a32b7a2?auto=format&fit=crop&w=700&q=85" alt="Fish and seafood" loading="lazy"><span class="category-card-copy"><strong>Fish &amp; Seafood</strong><small>Explore selection <b>↗</b></small></span></a>
+        <a class="home-category-card" href="#products" data-home-category="Eggs"><img src="assets/img/cat-eggs.jpg" data-fallback="https://images.unsplash.com/photo-1506976785307-8732e854ad03?auto=format&fit=crop&w=700&q=85" alt="Eggs" loading="lazy"><span class="category-card-copy"><strong>Eggs</strong><small>Explore selection <b>↗</b></small></span></a>
       </div>
     </section>
 
@@ -84,7 +110,7 @@
       <div class="catalogue-top">
         <div class="catalogue-title">
           <p class="eyebrow"><span></span> COMPLETE SELECTION</p>
-          <h1>Product Catalogue</h1>
+          <h2>Product Catalogue</h2>
         </div>
         <label class="search-box">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 5 5"/></svg>
@@ -125,7 +151,7 @@
         <div class="contact-details" id="contactDetails">
           <p class="office-address">NO 71, 72, Taqdeer Enterprise, Khanna Market, SRC Godown, near Takdir Chicken Shop, Ward 12B, Gandhidham, Gujarat 370201, India</p>
         </div>
-        <a class="map-directions" href="https://maps.app.goo.gl/bNsuyj26LhmmBuaS8?g_st=aw" target="_blank" rel="noopener">
+        <a class="map-directions" href="https://maps.app.goo.gl/bNsuyj26LhmmBuaS8?g_st=aw" target="_blank" rel="noopener noreferrer">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>
           Get directions on Google Maps
           <span aria-hidden="true">↗</span>
@@ -138,7 +164,8 @@
           title="Google Maps preview of Taqdeer Enterprise office in Khanna Market, Gandhidham"
           src="https://www.google.com/maps?q=NO%2071%2C%2072%2C%20TAQDEER%20ENTERPRISE%2C%20KHANNA%20MARKET%2C%20SRC%20GODOWN%2C%20near%20TAKDIR%20CHICKEN%20SHOP%2C%20Ward%2012B%2C%20Gandhidham%2C%20Gujarat%20370201&output=embed"
           loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
+          referrerpolicy="strict-origin-when-cross-origin"
+          sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"
           allowfullscreen>
         </iframe>
         <div class="map-caption"><strong>Taqdeer Enterprise</strong><span>Khanna Market · Gandhidham, Gujarat 370201</span></div>
@@ -152,8 +179,16 @@
       <span class="brand-name">TAQDEER <small>ENTERPRISE</small></span>
     </a>
     <span>© <span id="year"></span> Taqdeer Enterprise · Gandhidham, Gujarat</span>
-    <div class="footer-links"><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a><a href="admin.html">Admin</a></div>
+    <div class="footer-links"><a href="#products">Products</a><a href="#about">About</a><a href="#contact">Contact</a></div>
   </footer>
+  <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener noreferrer" hidden aria-label="Chat with Taqdeer Enterprise on WhatsApp">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-1.9 1.3-.5.1-1.1.1-3.6-.9-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6c-.2.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2 1c.3.1.5.2.5.4.1.1.1.7-.1 1.5Z"/></svg>
+    <span>WhatsApp us</span>
+  </a>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/site.js"></script>
 </body>

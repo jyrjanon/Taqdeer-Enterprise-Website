@@ -41,8 +41,39 @@
 .icon-button{border:0;background:none;font-size:30px;color:var(--wine)}
 .file-label input{font-size:12px;padding:9px}
 .dialog-options{display:flex;gap:24px;flex-wrap:wrap}
-.product-dialog .check-label{display:flex;align-items:center;gap:8px;font-weight:500}
+.product-dialog .check-label{display:flex;align-items:center;gap:8px;font-weight:400}
 .product-dialog .check-label input{width:auto;accent-color:var(--wine)}
 .dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:8px}
 @media(max-width:800px){.business-settings{grid-template-columns:1fr}.admin-main{padding-inline:22px}}
 @media(max-width:600px){.admin-header{height:72px;padding:0 18px}.admin-header-right{gap:12px;font-size:9px}.admin-header-right a{font-size:11px}.admin-title-row{align-items:stretch;flex-direction:column}.admin-title-row .button{width:100%}.admin-stats{grid-template-columns:1fr;gap:10px}.stat-card{padding:16px 18px}.stat-card strong{font-size:33px}.admin-list-section,.business-settings{padding:17px}.admin-list-heading{align-items:stretch;flex-direction:column}.admin-search{min-width:0;width:100%}.business-form{grid-template-columns:1fr}.product-dialog form{padding:22px}.dialog-heading h2{font-size:29px}}
+
+/* Buttons used on the admin page */
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 22px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:900;cursor:pointer;transition:background .2s,transform .2s,opacity .2s}
+.button:disabled{opacity:.6;cursor:wait}
+.button-dark{background:var(--wine);color:#fff}.button-dark:hover:not(:disabled){background:var(--wine-dark)}
+.button-muted{background:#fff;color:var(--ink);border-color:var(--line)}.button-muted:hover:not(:disabled){border-color:var(--wine)}
+
+/* Header (logged-in user) */
+.admin-header-right{flex-wrap:wrap;justify-content:flex-end}
+#userEmail{letter-spacing:0;font-size:13px;opacity:.85}
+.logout-button{border:1px solid #d8b9a9;background:transparent;color:#fff;padding:8px 16px;border-radius:999px;font-size:13px;cursor:pointer}
+.logout-button:hover{background:rgba(255,255,255,.12)}
+
+/* Login */
+.admin-main.narrow{max-width:520px;margin:0 auto}
+.login-card{background:#fffdf9;border:1px solid var(--line);padding:clamp(24px,5vw,40px)}
+.login-card h1{font-size:clamp(34px,5vw,46px);margin:0}
+.login-form{display:grid;gap:16px;margin-top:26px}
+.login-form label{display:grid;gap:7px;font-size:13px;font-weight:700}
+.login-form input{width:100%;border:1px solid var(--line);padding:13px;background:#fff;color:var(--ink);outline-color:var(--wine);font-size:15px}
+.link-button{justify-self:start;border:0;background:none;padding:0;color:var(--wine);font-size:13px;font-weight:700;text-decoration:underline;cursor:pointer}
+.form-message.error{color:#9a3434}
+.form-message.ok{color:#397449}
+.admin-subtitle.small{font-size:14px}
+
+/* Empty state + product image field */
+.empty-block{display:grid;justify-items:center;gap:6px;padding:10px 0 20px}
+.image-field{display:grid;gap:12px}
+.image-field img{width:100%;max-height:200px;object-fit:cover;border:1px solid var(--line)}
+.status-pill,.row-actions button{cursor:pointer}
+.empty-block[hidden],[hidden]{display:none!important}

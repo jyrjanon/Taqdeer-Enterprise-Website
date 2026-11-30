@@ -3,14 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob: https:; connect-src 'self' https://*.googleapis.com https://*.firebaseio.com https://*.firebaseapp.com; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow, noarchive">
   <meta name="theme-color" content="#641f2b">
-  <link rel="icon" type="image/png" sizes="512x512" href="assets/favicon.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon.png">
   <link rel="shortcut icon" href="assets/favicon.ico">
   <link rel="apple-touch-icon" href="assets/favicon.png">
   <title>Admin | Taqdeer Enterprise</title>
+  <script src="js/img-fallback.js"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/admin.css">
 </head>
@@ -20,13 +24,43 @@
       <span class="brand-mark"><img src="assets/taqdeer-mark.png" alt=""></span>
       <span class="brand-name">TAQDEER <small>ENTERPRISE</small></span>
     </a>
-    <div class="admin-header-right"><span>ADMIN PANEL</span><a href="index.html" target="_blank">View website ↗</a></div>
+    <div class="admin-header-right">
+      <span id="userEmail" hidden></span>
+      <a href="index.html" target="_blank" rel="noopener noreferrer">View website ↗</a>
+      <button type="button" class="logout-button" id="logoutBtn" hidden>Log out</button>
+    </div>
   </header>
 
-  <main class="admin-main">
+  <!-- Shown if firebase-config.js is still empty -->
+  <main class="admin-main narrow" id="setupView" hidden>
+    <section class="login-card">
+      <p class="eyebrow">ONE-TIME SETUP</p>
+      <h1>Firebase is not connected yet</h1>
+      <p class="admin-subtitle">Open <strong>js/firebase-config.js</strong> and paste your Firebase project settings. The steps are in README.md.</p>
+    </section>
+  </main>
+
+  <!-- Login -->
+  <main class="admin-main narrow" id="loginView" hidden>
+    <section class="login-card">
+      <p class="eyebrow">ADMIN ACCESS</p>
+      <h1>Log in</h1>
+      <p class="admin-subtitle">Only the Taqdeer admin account can manage products.</p>
+      <form id="loginForm" class="login-form">
+        <label>Email<input id="loginEmail" type="email" autocomplete="username" required></label>
+        <label>Password<input id="loginPassword" type="password" autocomplete="current-password" required></label>
+        <button class="button button-dark" type="submit" id="loginBtn">Log in</button>
+        <button class="link-button" type="button" id="resetBtn">Forgot password?</button>
+        <p class="form-message error" id="loginMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+
+  <!-- Admin app (only visible after login) -->
+  <main class="admin-main" id="adminView" hidden>
     <section class="admin-title-row">
-      <div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h1>Products</h1><p class="admin-subtitle">Add, edit, hide or remove products.</p></div>
-      <button class="button button-dark" id="addProductBtn">+ Add product</button>
+      <div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h1>Products</h1><p class="admin-subtitle">Add, edit, hide or remove products. Changes go live on the website straight away.</p></div>
+      <button class="button button-dark" id="addProductBtn" type="button">+ Add product</button>
     </section>
 
     <section class="admin-stats" aria-label="Product summary">
@@ -46,17 +80,21 @@
           <tbody id="adminProductRows"></tbody>
         </table>
       </div>
-      <p class="empty-state" id="adminEmpty" hidden>No products added yet.</p>
+      <div class="empty-block" id="adminEmpty" hidden>
+        <p class="empty-state">No products yet.</p>
+        <button class="button button-muted" type="button" id="seedBtn">Add the 6 starter products</button>
+      </div>
+      <p class="form-message error" id="listMessage" role="status"></p>
     </section>
 
     <section class="business-settings">
-      <div><p class="eyebrow">BUSINESS INFORMATION</p><h2>Contact details</h2></div>
+      <div><p class="eyebrow">BUSINESS INFORMATION</p><h2>Contact details</h2><p class="admin-subtitle small">Shown in the Contact section. The WhatsApp number also powers the floating WhatsApp button.</p></div>
       <form id="businessForm" class="business-form">
         <label>Phone number<input id="businessPhone" type="tel" placeholder="+91 ..."></label>
         <label>WhatsApp number<input id="businessWhatsapp" type="tel" placeholder="91XXXXXXXXXX"></label>
         <label>Email address<input id="businessEmail" type="email" placeholder="name@example.com"></label>
-        <label>Business address<input id="businessAddress" type="text" value="Gandhidham, Gujarat, India"></label>
-        <button class="button button-dark" type="submit">Save contact details</button>
+        <label>Business address<input id="businessAddress" type="text"></label>
+        <button class="button button-dark" type="submit" id="businessBtn">Save contact details</button>
         <p class="form-message" id="businessMessage" role="status"></p>
       </form>
     </section>
@@ -68,18 +106,26 @@
       <input type="hidden" id="productId">
       <label>Product name<input id="productName" required maxlength="90" placeholder="e.g. Fresh Chicken Curry Cut"></label>
       <label>Category<select id="productCategory" required><option>Chicken</option><option>Mutton</option><option>Fish &amp; Seafood</option><option>Eggs</option><option>Other</option></select></label>
-      <label>Description<textarea id="productDescription" required rows="3" placeholder="Short product description"></textarea></label>
-      <label>Image URL<input id="productImage" type="url" placeholder="https://..."></label>
-      <label class="file-label">Or choose image<input id="productImageFile" type="file" accept="image/*"></label>
+      <label>Description<textarea id="productDescription" required rows="3" maxlength="300" placeholder="Short product description"></textarea></label>
+      <div class="image-field">
+        <img id="imagePreview" alt="" hidden>
+        <label class="file-label">Choose photo (it is resized automatically)<input id="productImageFile" type="file" accept="image/*"></label>
+        <label>Or paste an image link<input id="productImage" type="url" placeholder="https://..."></label>
+      </div>
       <div class="dialog-options">
         <label class="check-label"><input type="checkbox" id="productActive" checked> Show on website</label>
         <label class="check-label"><input type="checkbox" id="productFeatured"> Feature on homepage</label>
       </div>
-      <p class="form-message" id="productMessage" role="status"></p>
-      <div class="dialog-actions"><button class="button button-muted" type="button" id="cancelDialog">Cancel</button><button class="button button-dark" type="submit">Save product</button></div>
+      <p class="form-message error" id="productMessage" role="status"></p>
+      <div class="dialog-actions"><button class="button button-muted" type="button" id="cancelDialog">Cancel</button><button class="button button-dark" type="submit" id="saveProductBtn">Save product</button></div>
     </form>
   </dialog>
 
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/firebase-config.js"></script>
+  <script src="js/config.js"></script>
   <script src="js/data.js"></script>
   <script src="js/admin.js"></script>
 </body>
